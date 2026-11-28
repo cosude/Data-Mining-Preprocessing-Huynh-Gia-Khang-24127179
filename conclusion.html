@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Tổng kết &#8212; Data Exploration &amp; Preprocessing Report</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'conclusion';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Chương 4: Dữ liệu hình ảnh - Tiền xử lý dữ liệu" href="chap04_image_preprocessing.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Data Exploration & Preprocessing Report</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="index.html">
+                    Đồ án Khai thác dữ liệu và ứng dụng: Tiền xử lý dữ liệu - Huỳnh Gia Khang - 24127179
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap01_tabular_EDA.html">Chương 1: Dữ liệu bảng - Phân tích thống kê khám phá - EDA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap02_tabular_preprocessing.html">Chương 2: Dữ liệu bảng - Tiền xử lý dữ liệu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap03_image_EDA.html">Chương 3: Dữ liệu ảnh - Phân tích thống kê khám phá - EDA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap04_image_preprocessing.html">Chương 4: Dữ liệu hình ảnh - Tiền xử lý dữ liệu</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Tổng kết</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/cosude/Data-Mining-Preprocessing-Huynh-Gia-Khang-24127179" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/conclusion.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Tổng kết</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chuong-1-kham-pha-du-lieu-bang-credit-risk-dataset">Chương 1: Khám phá Dữ liệu Bảng - <em>Credit Risk Dataset</em></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chuong-2-tien-xu-ly-du-lieu-bang-credit-risk-dataset">Chương 2: Tiền xử lý Dữ liệu Bảng - <em>Credit Risk Dataset</em></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chuong-3-kham-pha-du-lieu-hinh-anh-new-plant-diseases-dataset">Chương 3: Khám phá Dữ liệu Hình ảnh - <em>New Plant Diseases Dataset</em></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chuong-4-tien-xu-ly-du-lieu-hinh-anh-new-plant-diseases-dataset">Chương 4: Tiền xử lý Dữ liệu Hình ảnh - <em>New Plant Diseases Dataset</em></a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="tong-ket">
+<h1>Tổng kết<a class="headerlink" href="#tong-ket" title="Link to this heading">#</a></h1>
+<p>Trang này tổng hợp ngắn gọn các phát hiện chính và kết quả thực nghiệm qua từng chương của đồ án trên hai tập dữ liệu <em>Credit Risk Dataset</em> và <em>New Plant Diseases Dataset</em>.</p>
+<section id="chuong-1-kham-pha-du-lieu-bang-credit-risk-dataset">
+<h2>Chương 1: Khám phá Dữ liệu Bảng - <em>Credit Risk Dataset</em><a class="headerlink" href="#chuong-1-kham-pha-du-lieu-bang-credit-risk-dataset" title="Link to this heading">#</a></h2>
+<p>Tập dữ liệu gồm <span class="math notranslate nohighlight">\(32{,}581\)</span> bản ghi và <span class="math notranslate nohighlight">\(12\)</span> thuộc tính. Trong số <span class="math notranslate nohighlight">\(12\)</span> thuộc tính, có <span class="math notranslate nohighlight">\(7\)</span> thuộc tính số và <span class="math notranslate nohighlight">\(5\)</span> thuộc tính phân loại bao gồm cả thuộc tính nhãn <code class="docutils literal notranslate"><span class="pre">loan_status</span></code>. Thuộc tính mất dữ liệu nhiều nhất là <code class="docutils literal notranslate"><span class="pre">loan_int_rate</span></code> với gần <span class="math notranslate nohighlight">\(10\%\)</span> bản ghi thiếu. Như vậy tập dữ liệu đáp ứng đầy đủ các yêu cầu của đồ án liên quan tới độ lớn và cấu trúc.</p>
+<p>Ngoài ra trong <span class="math notranslate nohighlight">\(5\)</span> thuộc tính phân loại, có <span class="math notranslate nohighlight">\(2\)</span> thuộc tính nhị phân, <span class="math notranslate nohighlight">\(1\)</span> thuộc tinh thứ tự và <span class="math notranslate nohighlight">\(1\)</span> thuộc tính định danh.</p>
+<p>Kiểm định phân phối bằng Spearman và D’Agostino-Pearson với mức ý nghĩa <span class="math notranslate nohighlight">\(\alpha=0.05\)</span> cho kết luận không có thuộc tính <em>số</em> nào tuân theo phân phối chuẩn. Kết quả này là cơ sở để đánh giá các phương pháp chuẩn hóa ở chương tiếp theo.</p>
+<p>Kết quả phân tích tương quan đa biến cho thấy tập dữ liệu có ít cặp đa cộng tuyến mạnh, chỉ có <code class="docutils literal notranslate"><span class="pre">person_age</span></code> – <code class="docutils literal notranslate"><span class="pre">cb_person_cred_hist_length</span></code> đạt ngưỡng <span class="math notranslate nohighlight">\(|r| \ge 0.8\)</span>. Một trong hai thuộc tính sẽ được loại bỏ ở chương tiếp theo.</p>
+<p>Kết quả phân tích dữ liệu thiếu cho thấy chỉ có <span class="math notranslate nohighlight">\(2\)</span> thuộc tính bị thiếu dữ liệu - <code class="docutils literal notranslate"><span class="pre">loan_int_rate</span></code> (<span class="math notranslate nohighlight">\(9.56\%\)</span>) và <code class="docutils literal notranslate"><span class="pre">person_emp_length</span></code> (<span class="math notranslate nohighlight">\(2.75\%\)</span>). Cặp thuộc tính này có các giá trị thiếu độc lập với <span class="math notranslate nohighlight">\(r \approx 0\)</span>. Ngoài ra, kiểm định Little’s MCAR cho kết luận dữ liệu thiếu không hoàn toàn do ngẫu nhiên. Hơn nữa, khi phân tích riêng từng thuộc tính cho thấy các dữ liệu thiếu của <code class="docutils literal notranslate"><span class="pre">person_emp_length</span></code> mang cơ chế MAR, trong khi <code class="docutils literal notranslate"><span class="pre">loan_int_rate</span></code> không tương quan với thuộc tính còn lại nào. Chiến lược điền khuyết hai thuộc tính này sẽ được lựa chọn ở chương tiếp theo.</p>
+</section>
+<section id="chuong-2-tien-xu-ly-du-lieu-bang-credit-risk-dataset">
+<h2>Chương 2: Tiền xử lý Dữ liệu Bảng - <em>Credit Risk Dataset</em><a class="headerlink" href="#chuong-2-tien-xu-ly-du-lieu-bang-credit-risk-dataset" title="Link to this heading">#</a></h2>
+<p>Để xử lý cặp thuộc tính tương quan mạnh, <code class="docutils literal notranslate"><span class="pre">person_age</span></code> và <code class="docutils literal notranslate"><span class="pre">cb_person_cred_hist_length</span></code> được phân tích tương quan với thuộc tính nhãn <code class="docutils literal notranslate"><span class="pre">loan_status</span></code>. Do tương quan của <code class="docutils literal notranslate"><span class="pre">person_age</span></code> lớn hơn, thuộc tính <code class="docutils literal notranslate"><span class="pre">cb_person_cred_hist_length</span></code> đã bị loại bỏ. Như vậy, bộ dữ liệu còn <span class="math notranslate nohighlight">\(11\)</span> thuộc tính gồm <span class="math notranslate nohighlight">\(6\)</span> thuộc tính số và <span class="math notranslate nohighlight">\(5\)</span> thuộc tính phân loại.</p>
+<p>Kết quả so sánh các chiến lược điền khuyết Mean, Median, Mode, k-NN và MICE cho thấy MICE hiệu quả nhất với RMSE thấp nhất trên cả hai thuộc tính bị thiếu dữ liệu là <code class="docutils literal notranslate"><span class="pre">person_emp_length</span></code> và <code class="docutils literal notranslate"><span class="pre">loan_int_rate</span></code>.</p>
+<p>Kết quả so sánh các chiến lược xử lý ngoại lai IQR, Z-score, Isolation Forest, LOF và DBSCAN cho thấy Isolation Forest hiệu quả nhất khi loại <span class="math notranslate nohighlight">\(325\)</span> bản ghi và không làm thay đổi phân phối theo kiểm định KS.</p>
+<p>Kết quả so sánh các phương pháp chuẩn hóa gồm Z-score, Min-Max, Robust, QT Uniform và Normal bằng kiểm định Levene và violin plot cho thấy Quantile Transformer (Uniform) tốt nhất để loại bỏ ảnh hưởng do phân phối lệch phải mạnh của các thuộc tính như <code class="docutils literal notranslate"><span class="pre">person_income</span></code> và <code class="docutils literal notranslate"><span class="pre">person_age</span></code>, đồng thời giảm mạnh chênh lệch phương sai giữa các thuộc tính.</p>
+<p>Các phương pháp mã hóa biến phân loại được đánh giá bằng VIF kèm với phân loại ở Chương 1 cho kết quả như sau: dùng One-Hot cho <code class="docutils literal notranslate"><span class="pre">person_home_ownership</span></code> và <code class="docutils literal notranslate"><span class="pre">loan_intent</span></code>; Ordinal <span class="math notranslate nohighlight">\(A \to 1 \dots G \to 7\)</span> cho <code class="docutils literal notranslate"><span class="pre">loan_grade</span></code>; nhị phân <span class="math notranslate nohighlight">\(0/1\)</span> cho <code class="docutils literal notranslate"><span class="pre">cb_person_default_on_file</span></code>. Kết quả mã hóa thu được <span class="math notranslate nohighlight">\(16\)</span> đặc trưng.</p>
+<p>Kết quả so sánh các phương pháp giảm chiều dữ liệu cho quyết định giữ lại toàn bộ <span class="math notranslate nohighlight">\(16/16\)</span> đặc trưng.</p>
+<p>Credit Risk có tỷ lệ lớp là <span class="math notranslate nohighlight">\(78.36\% / 21.64\%\)</span>, tương đối mất cân bằng. Để xử lý, áp dụng resampling <strong>chỉ trên tập huấn luyện</strong> (tập kiểm tra giữ nguyên phân phối gốc). AUC-ROC gần như không đổi (<span class="math notranslate nohighlight">\(0.9237\)</span>–<span class="math notranslate nohighlight">\(0.9272\)</span>): <strong>Baseline</strong> đạt F1-Macro cao nhất (<span class="math notranslate nohighlight">\(0.8828\)</span>, Precision <span class="math notranslate nohighlight">\(0.9709\)</span>, Recall <span class="math notranslate nohighlight">\(0.6934\)</span>), trong khi các kỹ thuật resampling dịch chuyển đánh đổi sang ưu tiên Recall (<strong>SMOTE</strong> giữ F1-Macro tốt nhất trong nhóm resampling và tăng Recall <span class="math notranslate nohighlight">\(+0.037\)</span>; <strong>ADASYN</strong> đạt Recall cao nhất <span class="math notranslate nohighlight">\(0.7944\)</span>).</p>
+<p>Tập dữ liệu sau khi được xử lý còn lại <span class="math notranslate nohighlight">\(32{,}256\)</span> bản ghi và <span class="math notranslate nohighlight">\(16\)</span> đặc trưng + nhãn <code class="docutils literal notranslate"><span class="pre">loan_status</span></code>.</p>
+</section>
+<section id="chuong-3-kham-pha-du-lieu-hinh-anh-new-plant-diseases-dataset">
+<h2>Chương 3: Khám phá Dữ liệu Hình ảnh - <em>New Plant Diseases Dataset</em><a class="headerlink" href="#chuong-3-kham-pha-du-lieu-hinh-anh-new-plant-diseases-dataset" title="Link to this heading">#</a></h2>
+<p>Tập dữ liệu gồm <span class="math notranslate nohighlight">\(70{,}295\)</span> ảnh màu có kích thước <span class="math notranslate nohighlight">\(256 \times 256\)</span> thuộc <span class="math notranslate nohighlight">\(38\)</span> lớp bệnh lá cây hoặc bình thường. Như vậy tập dữ liệu đáp ứng đầy đủ các yêu cầu của đồ án liên quan tới độ lớn và cấu trúc.</p>
+<p>Phân phối giá trị pixel trên kênh màu Đỏ Lục Lam của mẫu con <span class="math notranslate nohighlight">\(500\)</span> ảnh cho thấy cả <span class="math notranslate nohighlight">\(3\)</span> kênh đều có phân phối không chuẩn. Các kênh có phân phối tương đối khác nhau, kênh Lục tập trung cao và hẹp ở <span class="math notranslate nohighlight">\(100\)</span>–<span class="math notranslate nohighlight">\(170\)</span>, kênh Lam cao ở vùng tối <span class="math notranslate nohighlight">\(0\)</span>–<span class="math notranslate nohighlight">\(80\)</span>, kênh Đỏ nhỉnh hơn ở vùng sáng <span class="math notranslate nohighlight">\(170\)</span>–<span class="math notranslate nohighlight">\(225\)</span>. Ngoài ra còn có các đỉnh bão hòa tại biên <span class="math notranslate nohighlight">\(0\)</span> và <span class="math notranslate nohighlight">\(255\)</span>. Đây là cơ sở để so sánh chuẩn hóa Z-score theo từng kênh với Z-score toàn cục ở chương tiếp theo.</p>
+<p>Lớp có nhiều mẫu nhất là <code class="docutils literal notranslate"><span class="pre">Soybean___healthy</span></code> với <span class="math notranslate nohighlight">\(2{,}022\)</span> ảnh trong khi <code class="docutils literal notranslate"><span class="pre">Corn_(maize)___Cercospora_leaf_spot</span> <span class="pre">Gray_leaf_spot</span></code> có ít ảnh nhất - <span class="math notranslate nohighlight">\(1{,}642\)</span>. Như vậy tỉ lệ mất cân bằng lớp là <span class="math notranslate nohighlight">\(1.23\times &lt;&lt; 3.0\times\)</span>, chứng tỏ dữ liệu không bị mất cân bằng và không cần áp dụng resampling.</p>
+<p>Kết quả phát hiện ảnh trùng/gần trùng bằng pHash cho thấy có <span class="math notranslate nohighlight">\(380\)</span> ảnh trùng với khoảng cách Hamming <span class="math notranslate nohighlight">\(\leq 3\)</span>, chiếm chỉ <span class="math notranslate nohighlight">\(0.54\%\)</span> số ảnh. Kết quả trực quan cho thấy Hamming <span class="math notranslate nohighlight">\(=2\)</span> xuất hiện trùng lặp giả và Hamming <span class="math notranslate nohighlight">\(=1\)</span> không có trường hợp nào nên quyết định chỉ loại các ảnh trùng hoàn toàn, gồm <span class="math notranslate nohighlight">\(110\)</span> ảnh, chiếm <span class="math notranslate nohighlight">\(0.16\%\)</span>. Các ảnh này sẽ được lưu đường dẫn tạm và thực hiện loại trùng ở chương tiếp theo.</p>
+<p>Kết quả phân tích độ sáng và độ tương phản cho thấy các lớp có độ sáng chủ yếu trong khoảng <span class="math notranslate nohighlight">\(100\)</span>–<span class="math notranslate nohighlight">\(150\)</span>, độ tương phản <span class="math notranslate nohighlight">\(28\)</span>–<span class="math notranslate nohighlight">\(63\)</span>, nhưng có sự khác biệt đáng kể giữa các lớp (ngay trên cùng một loài cây nhưng nhau tới <span class="math notranslate nohighlight">\(\sim 60\)</span> đơn vị) . Ngoài ra một số ảnh ngoại lai gần trắng/đen cũng được phát hiện ở một số lớp.</p>
+</section>
+<section id="chuong-4-tien-xu-ly-du-lieu-hinh-anh-new-plant-diseases-dataset">
+<h2>Chương 4: Tiền xử lý Dữ liệu Hình ảnh - <em>New Plant Diseases Dataset</em><a class="headerlink" href="#chuong-4-tien-xu-ly-du-lieu-hinh-anh-new-plant-diseases-dataset" title="Link to this heading">#</a></h2>
+<p>Các ảnh trùng được phát hiện ở Chương 3 được loại bỏ. Như vậy, tập dữ liệu còn lại <span class="math notranslate nohighlight">\(70{,}185\)</span> ảnh trên <span class="math notranslate nohighlight">\(38\)</span> lớp với độ mất cân bằng không đổi. Các thực nghiệm Ablation Study được thực hiện trên tập huấn luyện, chiếm <span class="math notranslate nohighlight">\(80\%\)</span> số ảnh.</p>
+<p>Kết quả so sánh các kích thước ảnh cho thấy SSIM và PSNR tỉ lệ thuận với kích thước, song hiệu suất của k-NN lại tỉ lệ nghịch do curse of dimensionality. Như vậy, kích thước <span class="math notranslate nohighlight">\(128 \times 128\)</span> được lựa chọn để cân bằng giữa việc giữ chi tiết hình ảnh (vết, đốm bệnh,…) và chi phí tính toán.</p>
+<p>Kết quả so sánh các không gian màu cho thấy phương sai giải thích bởi PCA (<span class="math notranslate nohighlight">\(k=50\)</span>) lại ngược với hiệu suất của k-NN. Cụ thể, Grayscale có phương sai giải thích cao nhất với <span class="math notranslate nohighlight">\(0.806\)</span> nhưng lại k-NN lại phân loại kém nhất do mất thông tin màu sắc các đốm, vết bệnh trên lá. Ngược lại, HSV mặc dù có phương sai tích lũy thấp nhất với <span class="math notranslate nohighlight">\(0.694\)</span> nhưng k-NN lại có hiệu suất tốt nhất với accuracy <span class="math notranslate nohighlight">\(0.384\)</span> và <span class="math notranslate nohighlight">\(0.369\)</span> trong khi màu gốc RGB chỉ đạt <span class="math notranslate nohighlight">\(0.279/0.265\)</span>. Như vậy không gian màu được chọn là HSV.</p>
+<p>Kết quả so sánh các phương pháp chuẩn hóa cho thấy Per-Channel Z-score đạt kết quả tốt nhất với accuracy tăng lên <span class="math notranslate nohighlight">\(0.405\)</span> và F1-macro <span class="math notranslate nohighlight">\(0.392\)</span>. Điều này phù hợp với kết quả phân tích phân phối pixel ở Chương 3.</p>
+<p>Pipeline tăng cường dữ liệu gồm <span class="math notranslate nohighlight">\(5\)</span> phép biến đổi được cài đặt và áp dụng cho tập huấn luyện. Song, kết quả so sánh cho thấy thêm ảnh tăng cường không cải theienj hiệu suất của k-NN. Ngoài ra, trực quan hóa t-SNE cho thấy dữ liệu augment mở rộng độ phủ không gian đặc trưng (dù chưa đồng đều), phù hợp hơn với các mô hình học sâu.</p>
+<p>Trên toàn tập mẫu, các ngưỡng <span class="math notranslate nohighlight">\(90\% / 95\% / 99\%\)</span> phương sai cần <span class="math notranslate nohighlight">\(k = 485 / 882 / 1{,}532\)</span> thành phần. Trong khi áp dụng cho tập huấn luyện, PCA <span class="math notranslate nohighlight">\(90\%\)</span> (<span class="math notranslate nohighlight">\(k = 427\)</span>) làm tăng Accuracy k-NN từ <span class="math notranslate nohighlight">\(0.4053\)</span> lên <strong><span class="math notranslate nohighlight">\(0.4553\)</span></strong> và tăng tốc <span class="math notranslate nohighlight">\(30\)</span>–<span class="math notranslate nohighlight">\(60\times\)</span>; giữ quá nhiều thành phần (<span class="math notranslate nohighlight">\(95\%, 99\%\)</span>) làm giảm hiệu năng do giữ lại nhiễu. Trực quan hóa 2D (PCA &amp; t-SNE) cho thấy <span class="math notranslate nohighlight">\(38\)</span> lớp chưa tách biệt tuyến tính trong không gian điểm ảnh thô.</p>
+<p>Kết quả so sánh các kỹ thuật phát hiện cạnh bằng kiểm định ANOVA một chiều trên <em>Edge Density</em> cho khác biệt rất có ý nghĩa giữa <span class="math notranslate nohighlight">\(38\)</span> lớp (<span class="math notranslate nohighlight">\(p &lt; 0.001\)</span>, kích thước hiệu ứng lớn <span class="math notranslate nohighlight">\(\eta^2 \approx 0.43\)</span>–<span class="math notranslate nohighlight">\(0.50\)</span>, cao nhất ở Canny <span class="math notranslate nohighlight">\((100, 200)\)</span> với <span class="math notranslate nohighlight">\(\eta^2 = 0.4971\)</span>). Tuy nhiên k-NN trên bản đồ cạnh còn thấp (cao nhất Prewitt thô <span class="math notranslate nohighlight">\(0.155\)</span>, Sobel <span class="math notranslate nohighlight">\(k=3\)</span> là <span class="math notranslate nohighlight">\(0.126\)</span>), nên thông tin cạnh chỉ phù hợp làm đặc trưng bổ trợ.</p>
+<p>Tập dữ liệu sau khi được xử lý còn lại <span class="math notranslate nohighlight">\(70{,}185\)</span> ảnh <span class="math notranslate nohighlight">\(128 \times 128\)</span> và <span class="math notranslate nohighlight">\(38\)</span> nhãn.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="chap04_image_preprocessing.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chương 4: Dữ liệu hình ảnh - Tiền xử lý dữ liệu</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chuong-1-kham-pha-du-lieu-bang-credit-risk-dataset">Chương 1: Khám phá Dữ liệu Bảng - <em>Credit Risk Dataset</em></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chuong-2-tien-xu-ly-du-lieu-bang-credit-risk-dataset">Chương 2: Tiền xử lý Dữ liệu Bảng - <em>Credit Risk Dataset</em></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chuong-3-kham-pha-du-lieu-hinh-anh-new-plant-diseases-dataset">Chương 3: Khám phá Dữ liệu Hình ảnh - <em>New Plant Diseases Dataset</em></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chuong-4-tien-xu-ly-du-lieu-hinh-anh-new-plant-diseases-dataset">Chương 4: Tiền xử lý Dữ liệu Hình ảnh - <em>New Plant Diseases Dataset</em></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Huynh Gia Khang - 24127179
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

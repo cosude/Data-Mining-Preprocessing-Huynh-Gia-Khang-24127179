@@ -1,0 +1,1993 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Chương 1: Dữ liệu bảng - Phân tích thống kê khám phá - EDA &#8212; Data Exploration &amp; Preprocessing Report</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'chap01_tabular_EDA';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Chương 2: Dữ liệu bảng - Tiền xử lý dữ liệu" href="chap02_tabular_preprocessing.html" />
+    <link rel="prev" title="Đồ án Khai thác dữ liệu và ứng dụng: Tiền xử lý dữ liệu - Huỳnh Gia Khang - 24127179" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Data Exploration & Preprocessing Report</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="index.html">
+                    Đồ án Khai thác dữ liệu và ứng dụng: Tiền xử lý dữ liệu - Huỳnh Gia Khang - 24127179
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Chương 1: Dữ liệu bảng - Phân tích thống kê khám phá - EDA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap02_tabular_preprocessing.html">Chương 2: Dữ liệu bảng - Tiền xử lý dữ liệu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap03_image_EDA.html">Chương 3: Dữ liệu ảnh - Phân tích thống kê khám phá - EDA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap04_image_preprocessing.html">Chương 4: Dữ liệu hình ảnh - Tiền xử lý dữ liệu</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/cosude/Data-Mining-Preprocessing-Huynh-Gia-Khang-24127179" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/chap01_tabular_EDA.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Chương 1: Dữ liệu bảng - Phân tích thống kê khám phá - EDA</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#khai-bao-cac-thu-vien-can-thiet">1.1. Khai báo các thư viện cần thiết</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tai-tap-du-lieu-credit-risk-dataset-tu-kaggle">1.2. Tải tập dữ liệu Credit Risk Dataset từ Kaggle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kiem-tra-bo-du-lieu-so-voi-cac-yeu-cau-cua-do-an">1.3. Kiểm tra bộ dữ liệu so với các yêu cầu của đồ án</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kiem-tra-phan-phoi-cac-thuoc-tinh-so">1.4. Kiểm tra phân phối các thuộc tính số</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-tuong-quan-da-bien">1.5. Phân tích tương quan đa biến</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-gia-tri-thieu">1.6. Phân tích giá trị thiếu</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#truc-quan-hoa-du-lieu-thieu">1.6.1. Trực quan hóa dữ liệu thiếu</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kiem-dinh-little-s-mcar">1.6.2. Kiểm định Little’s MCAR</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chuong-1-du-lieu-bang-phan-tich-thong-ke-kham-pha-eda">
+<h1>Chương 1: Dữ liệu bảng - Phân tích thống kê khám phá - EDA<a class="headerlink" href="#chuong-1-du-lieu-bang-phan-tich-thong-ke-kham-pha-eda" title="Link to this heading">#</a></h1>
+<section id="khai-bao-cac-thu-vien-can-thiet">
+<h2>1.1. Khai báo các thư viện cần thiết<a class="headerlink" href="#khai-bao-cac-thu-vien-can-thiet" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">missingno</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">msno</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">chi2</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">shapiro</span><span class="p">,</span> <span class="n">normaltest</span><span class="p">,</span> <span class="n">chi2_contingency</span><span class="p">,</span> <span class="n">spearmanr</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s1">'ignore'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="tai-tap-du-lieu-credit-risk-dataset-tu-kaggle">
+<h2>1.2. Tải tập dữ liệu Credit Risk Dataset từ Kaggle<a class="headerlink" href="#tai-tap-du-lieu-credit-risk-dataset-tu-kaggle" title="Link to this heading">#</a></h2>
+<p>Tập dữ liệu Credit Risk chứa các thông tin cá nhân và thông tin vay tiền của nhiều người khác nhau. Thuộc tính dự đoán của tập dữ liệu này là <code class="docutils literal notranslate"><span class="pre">loan_status</span></code> trả lời cho câu hỏi <em>Người này có trả hết nợ không?</em> Lưu ý, <code class="docutils literal notranslate"><span class="pre">loan_status</span></code> = 0 là trả đủ còn <code class="docutils literal notranslate"><span class="pre">loan_status</span></code> = 1 là vỡ nợ (kaggle).</p>
+<p>Lệnh powershell ở dưới sẽ tải và giải nén bộ dữ liệu trên vào thư mục <code class="docutils literal notranslate"><span class="pre">/data/raw/</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>kaggle<span class="w"> </span>datasets<span class="w"> </span>download<span class="w"> </span>-d<span class="w"> </span>laotse/credit-risk-dataset<span class="w"> </span>-p<span class="w"> </span>../data/raw/<span class="w"> </span>--unzip
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/laotse/credit-risk-dataset
+License(s): CC0-1.0
+Downloading credit-risk-dataset.zip to ../data/raw
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  0%|          | 0.00/368k [00:00&lt;?, ?B/s]
+100%|██████████| 368k/368k [00:00&lt;00:00, 519kB/s]
+100%|██████████| 368k/368k [00:00&lt;00:00, 518kB/s]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="kiem-tra-bo-du-lieu-so-voi-cac-yeu-cau-cua-do-an">
+<h2>1.3. Kiểm tra bộ dữ liệu so với các yêu cầu của đồ án<a class="headerlink" href="#kiem-tra-bo-du-lieu-so-voi-cac-yeu-cau-cua-do-an" title="Link to this heading">#</a></h2>
+<p>Yêu cầu tập dữ liệu: ít nhất 10 thuộc tính, 10000 record, có cả thuộc tính số lẫn phân loại, và tỉ lệ giá trị thiếu đạt mức 5% trở lên trên ít nhất một thuộc tính.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">'../data/raw/credit_risk_dataset.csv'</span><span class="p">)</span>
+<span class="n">min_attribute_count</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">min_record_count</span> <span class="o">=</span> <span class="mi">10000</span>
+<span class="n">min_missing_threshold</span> <span class="o">=</span> <span class="mf">0.05</span>
+
+<span class="n">record_count</span><span class="p">,</span> <span class="n">attribute_count</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span>
+<span class="n">num_cols</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="p">[</span><span class="s1">'number'</span><span class="p">])</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="n">cat_cols</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span>
+    <span class="n">include</span><span class="o">=</span><span class="p">[</span><span class="s1">'object'</span><span class="p">,</span> <span class="s1">'category'</span><span class="p">,</span> <span class="s1">'bool'</span><span class="p">]</span>
+<span class="p">)</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+
+<span class="n">num_cols</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s1">'loan_status'</span><span class="p">)</span>
+<span class="n">cat_cols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'loan_status'</span><span class="p">)</span>
+
+<span class="n">missing_rates</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of attributes: </span><span class="si">{</span><span class="n">attribute_count</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of records: </span><span class="si">{</span><span class="n">record_count</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Numerical columns: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">num_cols</span><span class="p">)</span><span class="si">}</span><span class="s2">: "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">num_cols</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Categorical columns: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">cat_cols</span><span class="p">)</span><span class="si">}</span><span class="s2">: "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cat_cols</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Missing rates:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">missing_rates</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+
+<span class="k">if</span> <span class="n">attribute_count</span> <span class="o">&lt;</span> <span class="n">min_attribute_count</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"FAIL: has less than </span><span class="si">{</span><span class="n">min_attribute_count</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">record_count</span> <span class="o">&lt;</span> <span class="n">min_record_count</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"FAIL: has less than </span><span class="si">{</span><span class="n">min_record_count</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    
+<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">num_cols</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"FAIL: No numerical attributes found"</span><span class="p">)</span>
+    
+<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">cat_cols</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"FAIL: No categorical attributes found"</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">missing_rates</span> <span class="o">&gt;=</span> <span class="n">min_missing_threshold</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"FAIL: No column has a missing value rate of at least </span><span class="si">{</span><span class="n">min_missing_threshold</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Number of attributes: 12
+Number of records: 32581
+Numerical columns: 7: 
+['person_age', 'person_income', 'person_emp_length', 'loan_amnt', 'loan_int_rate', 'loan_percent_income', 'cb_person_cred_hist_length']
+Categorical columns: 5: 
+['person_home_ownership', 'loan_intent', 'loan_grade', 'cb_person_default_on_file', 'loan_status']
+Missing rates:
+loan_int_rate                 0.095639
+person_emp_length             0.027470
+person_income                 0.000000
+person_age                    0.000000
+person_home_ownership         0.000000
+loan_intent                   0.000000
+loan_grade                    0.000000
+loan_amnt                     0.000000
+loan_status                   0.000000
+loan_percent_income           0.000000
+cb_person_default_on_file     0.000000
+cb_person_cred_hist_length    0.000000
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p>Kết quả kiểm tra cho thấy bộ dữ liệu thỏa mãn các yêu cầu của đồ án, cụ thể:</p>
+<ul class="simple">
+<li><p>Số thuộc tính: <span class="math notranslate nohighlight">\(12 \geq 10\)</span>.</p></li>
+<li><p>Số record: <span class="math notranslate nohighlight">\(32581 \geq 10000\)</span>.</p></li>
+<li><p>Có <span class="math notranslate nohighlight">\(7\)</span> thuộc tính số.</p></li>
+<li><p>Có <span class="math notranslate nohighlight">\(5\)</span> thuộc tính phân loại.</p></li>
+<li><p>Có <span class="math notranslate nohighlight">\(1\)</span> thuộc tính thiếu hơn <span class="math notranslate nohighlight">\(5 \%\)</span> dữ liệu là <code class="docutils literal notranslate"><span class="pre">loan_int_rate</span></code> với <span class="math notranslate nohighlight">\(9.56\%\)</span> mẫu bị thiếu.</p></li>
+</ul>
+<p>*Lưu ý: do thuộc tính <code class="docutils literal notranslate"><span class="pre">loan_status</span></code> có giá trị <span class="math notranslate nohighlight">\(0\)</span> hoặc <span class="math notranslate nohighlight">\(1\)</span> như đã đề cập ban đầu, nó là thuộc tính nhị phân nên thuộc nhóm thuộc tính phân loại chứ không phải thuộc tính số (tương tự với <code class="docutils literal notranslate"><span class="pre">cb_person_default_on_file</span></code> có miền giá trị <span class="math notranslate nohighlight">\(Y\)</span> và <span class="math notranslate nohighlight">\(N\)</span>).</p>
+<p>Đọc 5 dòng đầu và cuối của tập dữ liệu</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>person_age</th>
+      <th>person_income</th>
+      <th>person_home_ownership</th>
+      <th>person_emp_length</th>
+      <th>loan_intent</th>
+      <th>loan_grade</th>
+      <th>loan_amnt</th>
+      <th>loan_int_rate</th>
+      <th>loan_status</th>
+      <th>loan_percent_income</th>
+      <th>cb_person_default_on_file</th>
+      <th>cb_person_cred_hist_length</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>22</td>
+      <td>59000</td>
+      <td>RENT</td>
+      <td>123.0</td>
+      <td>PERSONAL</td>
+      <td>D</td>
+      <td>35000</td>
+      <td>16.02</td>
+      <td>1</td>
+      <td>0.59</td>
+      <td>Y</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>21</td>
+      <td>9600</td>
+      <td>OWN</td>
+      <td>5.0</td>
+      <td>EDUCATION</td>
+      <td>B</td>
+      <td>1000</td>
+      <td>11.14</td>
+      <td>0</td>
+      <td>0.10</td>
+      <td>N</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>25</td>
+      <td>9600</td>
+      <td>MORTGAGE</td>
+      <td>1.0</td>
+      <td>MEDICAL</td>
+      <td>C</td>
+      <td>5500</td>
+      <td>12.87</td>
+      <td>1</td>
+      <td>0.57</td>
+      <td>N</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>23</td>
+      <td>65500</td>
+      <td>RENT</td>
+      <td>4.0</td>
+      <td>MEDICAL</td>
+      <td>C</td>
+      <td>35000</td>
+      <td>15.23</td>
+      <td>1</td>
+      <td>0.53</td>
+      <td>N</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>24</td>
+      <td>54400</td>
+      <td>RENT</td>
+      <td>8.0</td>
+      <td>MEDICAL</td>
+      <td>C</td>
+      <td>35000</td>
+      <td>14.27</td>
+      <td>1</td>
+      <td>0.55</td>
+      <td>Y</td>
+      <td>4</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>person_age</th>
+      <th>person_income</th>
+      <th>person_home_ownership</th>
+      <th>person_emp_length</th>
+      <th>loan_intent</th>
+      <th>loan_grade</th>
+      <th>loan_amnt</th>
+      <th>loan_int_rate</th>
+      <th>loan_status</th>
+      <th>loan_percent_income</th>
+      <th>cb_person_default_on_file</th>
+      <th>cb_person_cred_hist_length</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>32576</th>
+      <td>57</td>
+      <td>53000</td>
+      <td>MORTGAGE</td>
+      <td>1.0</td>
+      <td>PERSONAL</td>
+      <td>C</td>
+      <td>5800</td>
+      <td>13.16</td>
+      <td>0</td>
+      <td>0.11</td>
+      <td>N</td>
+      <td>30</td>
+    </tr>
+    <tr>
+      <th>32577</th>
+      <td>54</td>
+      <td>120000</td>
+      <td>MORTGAGE</td>
+      <td>4.0</td>
+      <td>PERSONAL</td>
+      <td>A</td>
+      <td>17625</td>
+      <td>7.49</td>
+      <td>0</td>
+      <td>0.15</td>
+      <td>N</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <th>32578</th>
+      <td>65</td>
+      <td>76000</td>
+      <td>RENT</td>
+      <td>3.0</td>
+      <td>HOMEIMPROVEMENT</td>
+      <td>B</td>
+      <td>35000</td>
+      <td>10.99</td>
+      <td>1</td>
+      <td>0.46</td>
+      <td>N</td>
+      <td>28</td>
+    </tr>
+    <tr>
+      <th>32579</th>
+      <td>56</td>
+      <td>150000</td>
+      <td>MORTGAGE</td>
+      <td>5.0</td>
+      <td>PERSONAL</td>
+      <td>B</td>
+      <td>15000</td>
+      <td>11.48</td>
+      <td>0</td>
+      <td>0.10</td>
+      <td>N</td>
+      <td>26</td>
+    </tr>
+    <tr>
+      <th>32580</th>
+      <td>66</td>
+      <td>42000</td>
+      <td>RENT</td>
+      <td>2.0</td>
+      <td>MEDICAL</td>
+      <td>B</td>
+      <td>6475</td>
+      <td>9.99</td>
+      <td>0</td>
+      <td>0.15</td>
+      <td>N</td>
+      <td>30</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Xác định miền giá trị của các thuộc tính phân loại</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">cat_cols</span><span class="p">:</span>
+    <span class="n">vc</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">dropna</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">tbl</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+        <span class="s1">'Count'</span><span class="p">:</span> <span class="n">vc</span><span class="p">,</span>
+        <span class="s1">'Percentage (%)'</span><span class="p">:</span> <span class="p">(</span><span class="n">vc</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="p">})</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">tbl</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Count</th>
+      <th>Percentage (%)</th>
+    </tr>
+    <tr>
+      <th>person_home_ownership</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>RENT</th>
+      <td>16446</td>
+      <td>50.48</td>
+    </tr>
+    <tr>
+      <th>MORTGAGE</th>
+      <td>13444</td>
+      <td>41.26</td>
+    </tr>
+    <tr>
+      <th>OWN</th>
+      <td>2584</td>
+      <td>7.93</td>
+    </tr>
+    <tr>
+      <th>OTHER</th>
+      <td>107</td>
+      <td>0.33</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Count</th>
+      <th>Percentage (%)</th>
+    </tr>
+    <tr>
+      <th>loan_intent</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>EDUCATION</th>
+      <td>6453</td>
+      <td>19.81</td>
+    </tr>
+    <tr>
+      <th>MEDICAL</th>
+      <td>6071</td>
+      <td>18.63</td>
+    </tr>
+    <tr>
+      <th>VENTURE</th>
+      <td>5719</td>
+      <td>17.55</td>
+    </tr>
+    <tr>
+      <th>PERSONAL</th>
+      <td>5521</td>
+      <td>16.95</td>
+    </tr>
+    <tr>
+      <th>DEBTCONSOLIDATION</th>
+      <td>5212</td>
+      <td>16.00</td>
+    </tr>
+    <tr>
+      <th>HOMEIMPROVEMENT</th>
+      <td>3605</td>
+      <td>11.06</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Count</th>
+      <th>Percentage (%)</th>
+    </tr>
+    <tr>
+      <th>loan_grade</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>A</th>
+      <td>10777</td>
+      <td>33.08</td>
+    </tr>
+    <tr>
+      <th>B</th>
+      <td>10451</td>
+      <td>32.08</td>
+    </tr>
+    <tr>
+      <th>C</th>
+      <td>6458</td>
+      <td>19.82</td>
+    </tr>
+    <tr>
+      <th>D</th>
+      <td>3626</td>
+      <td>11.13</td>
+    </tr>
+    <tr>
+      <th>E</th>
+      <td>964</td>
+      <td>2.96</td>
+    </tr>
+    <tr>
+      <th>F</th>
+      <td>241</td>
+      <td>0.74</td>
+    </tr>
+    <tr>
+      <th>G</th>
+      <td>64</td>
+      <td>0.20</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Count</th>
+      <th>Percentage (%)</th>
+    </tr>
+    <tr>
+      <th>cb_person_default_on_file</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>N</th>
+      <td>26836</td>
+      <td>82.37</td>
+    </tr>
+    <tr>
+      <th>Y</th>
+      <td>5745</td>
+      <td>17.63</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Count</th>
+      <th>Percentage (%)</th>
+    </tr>
+    <tr>
+      <th>loan_status</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>25473</td>
+      <td>78.18</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>7108</td>
+      <td>21.82</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Qua ngữ nghĩa và các bảng miền giá trị ở trên, có thể thấy:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">person_home_ownership</span></code> và <code class="docutils literal notranslate"><span class="pre">loan_intent</span></code> là thuộc tính định danh - nominal</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">loan_grade</span></code> là thuộc tính thứ bậc - ordinal, với các mức rủi ro tăng dần ở thứ tự chữ cái lớn hơn (từ A đến G).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cb_person_default_on_file</span></code> là thuộc tính nhị phân, Y - có lịch sử ghi nhận vỡ nợ và N - không có. Tương tự, <code class="docutils literal notranslate"><span class="pre">loan_status</span></code> cũng là thuộc tính nhị phân.</p></li>
+</ul>
+</section>
+<section id="kiem-tra-phan-phoi-cac-thuoc-tinh-so">
+<h2>1.4. Kiểm tra phân phối các thuộc tính số<a class="headerlink" href="#kiem-tra-phan-phoi-cac-thuoc-tinh-so" title="Link to this heading">#</a></h2>
+<p>Mục tiêu của kiểm định này nhằm phân loại các thuộc tính có theo phân phối chuẩn hay không, từ đó chiến lược chuẩn hóa các phân phối sẽ dựa vào kết quả kiểm định này.</p>
+<ul class="simple">
+<li><p>Với thuộc tính có ít hơn 5001 mẫu: Sử dụng kiểm định Shapiro-Wilk</p></li>
+<li><p>Với thuộc tính có nhiều hơn 5001 mẫu: Sử dụng kiểm định D’Agostino-Pearson</p></li>
+</ul>
+<p>Kết quả kiểm định của từng thuộc tính sẽ được phân vào hai nhóm:</p>
+<ul class="simple">
+<li><p>Thuộc tính có phân phối chuẩn: <code class="docutils literal notranslate"><span class="pre">normal_cols</span></code></p></li>
+<li><p>Thuộc tính có phân phối khác phân phối chuẩn: <code class="docutils literal notranslate"><span class="pre">not_normal_cols</span></code></p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">normal_cols</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">not_normal_cols</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.05</span>
+<span class="n">sample_size_threshold</span> <span class="o">=</span> <span class="mi">5000</span>
+<span class="n">normality_rows</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">num_cols</span><span class="p">:</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">continue</span>
+
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;=</span> <span class="n">sample_size_threshold</span><span class="p">:</span>
+        <span class="n">stat</span><span class="p">,</span> <span class="n">p_value</span> <span class="o">=</span> <span class="n">shapiro</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+        <span class="n">test_used</span> <span class="o">=</span> <span class="s2">"Shapiro-Wilk"</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">stat</span><span class="p">,</span> <span class="n">p_value</span> <span class="o">=</span> <span class="n">normaltest</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+        <span class="n">test_used</span> <span class="o">=</span> <span class="s2">"D'Agostino-Pearson"</span>
+
+    <span class="n">is_normal</span> <span class="o">=</span> <span class="n">p_value</span> <span class="o">&gt;</span> <span class="n">alpha</span>
+    <span class="k">if</span> <span class="n">is_normal</span><span class="p">:</span>
+        <span class="n">normal_cols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">col</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">not_normal_cols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">col</span><span class="p">)</span>
+
+    <span class="n">normality_rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s1">'Attribute'</span><span class="p">:</span> <span class="n">col</span><span class="p">,</span>
+        <span class="s1">'N'</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span>
+        <span class="s1">'Test'</span><span class="p">:</span> <span class="n">test_used</span><span class="p">,</span>
+        <span class="s1">'Statistic'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">stat</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s1">'p_value'</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p_value</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s1">'Normal (p &gt; 0.05)'</span><span class="p">:</span> <span class="n">is_normal</span>
+    <span class="p">})</span>
+
+<span class="n">normality_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">normality_rows</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">normality_df</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Attribute</th>
+      <th>N</th>
+      <th>Test</th>
+      <th>Statistic</th>
+      <th>p_value</th>
+      <th>Normal (p &gt; 0.05)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>person_age</td>
+      <td>32581</td>
+      <td>D'Agostino-Pearson</td>
+      <td>20322.0165</td>
+      <td>0.0000e+00</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>person_income</td>
+      <td>32581</td>
+      <td>D'Agostino-Pearson</td>
+      <td>88251.0585</td>
+      <td>0.0000e+00</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>person_emp_length</td>
+      <td>31686</td>
+      <td>D'Agostino-Pearson</td>
+      <td>22560.4951</td>
+      <td>0.0000e+00</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>loan_amnt</td>
+      <td>32581</td>
+      <td>D'Agostino-Pearson</td>
+      <td>5987.6487</td>
+      <td>0.0000e+00</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>loan_int_rate</td>
+      <td>29465</td>
+      <td>D'Agostino-Pearson</td>
+      <td>1566.9564</td>
+      <td>0.0000e+00</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>loan_percent_income</td>
+      <td>32581</td>
+      <td>D'Agostino-Pearson</td>
+      <td>5060.3193</td>
+      <td>0.0000e+00</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>cb_person_cred_hist_length</td>
+      <td>32581</td>
+      <td>D'Agostino-Pearson</td>
+      <td>10511.0587</td>
+      <td>0.0000e+00</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Bảng kết quả trên cho thấy tất cả thuộc tính <strong>số</strong> đều có p-value xắp xỉ <span class="math notranslate nohighlight">\(0\)</span>, hiển nhiên nhỏ hơn mức ý nghĩa <span class="math notranslate nohighlight">\(\alpha=0.05\)</span>. Như vậy trên cả <span class="math notranslate nohighlight">\(7\)</span> thuộc tính số, ta chưa có cơ sở chấp nhận giả thuyết <span class="math notranslate nohighlight">\(H_0\)</span> rằng thuộc tính tuân theo phân phối chuẩn với mức ý nghĩa <span class="math notranslate nohighlight">\(\alpha=0.05\)</span>.</p>
+<p><strong>Kết luận:</strong></p>
+<ul class="simple">
+<li><p>Số thuộc tính <strong>số</strong> có phân phối chuẩn: <strong>0/7</strong></p></li>
+<li><p>Số thuộc tính <strong>số</strong> không có phân phối chuẩn: <strong>7/7</strong></p></li>
+</ul>
+</section>
+<section id="phan-tich-tuong-quan-da-bien">
+<h2>1.5. Phân tích tương quan đa biến<a class="headerlink" href="#phan-tich-tuong-quan-da-bien" title="Link to this heading">#</a></h2>
+<p>Mục tiêu của phần này nhằm khám phá mối quan hệ giữa các cặp thuộc tính trong bộ dữ liệu. Qua đó, phát hiện được hiện tượng đa cộng tuyến mạnh trong một số cặp. Các cặp thuộc tính có mối liên hệ quá chặt chẽ sẽ ảnh hưởng tới việc sử dụng tập dữ liệu sau này, đặc biệt trong việc huấn luyện mô hình học máy nên cần được nhận diện và có phương pháp xử lí hợp lí.</p>
+<p>Hai phương pháp được sử dụng là Pearson và Spearman. Kết quả sẽ được trực quan hóa bằng ma trận heatmap ngay sau đây.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_num</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">num_cols</span><span class="p">]</span>
+
+<span class="n">pearson_corr</span> <span class="o">=</span> <span class="n">df_num</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'pearson'</span><span class="p">)</span>
+<span class="n">spearman_corr</span> <span class="o">=</span> <span class="n">df_num</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'spearman'</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">pearson_corr</span><span class="p">,</span> <span class="n">annot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">".2g"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">annot_kws</span><span class="o">=</span><span class="p">{</span><span class="s2">"size"</span><span class="p">:</span> <span class="mi">7</span><span class="p">})</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Pearson Correlation'</span><span class="p">)</span>
+
+<span class="n">sns</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">spearman_corr</span><span class="p">,</span> <span class="n">annot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">".2g"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">annot_kws</span><span class="o">=</span><span class="p">{</span><span class="s2">"size"</span><span class="p">:</span> <span class="mi">7</span><span class="p">})</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Spearman Correlation'</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/a6443ff806cd79b25e9f31273770263843f010045f2f88caee07900a483c3343.png" src="_images/a6443ff806cd79b25e9f31273770263843f010045f2f88caee07900a483c3343.png" />
+</div>
+</div>
+<p>Hai ma trận Pearson và Spearman cho kết quả khá tương đồng với nhau về độ lớn và dấu của hệ số tương quan giữa các cặp thuộc tính. Duy chỉ có cặp <code class="docutils literal notranslate"><span class="pre">loan_amnt</span></code> và <code class="docutils literal notranslate"><span class="pre">person_income</span></code> là có sự khác nhau tương đối rõ rệt (Pearson - <span class="math notranslate nohighlight">\(0.27\)</span> và Spearman - <span class="math notranslate nohighlight">\(0.41\)</span>) cũng như cặp <code class="docutils literal notranslate"><span class="pre">person_income</span></code> và <code class="docutils literal notranslate"><span class="pre">loan_int_rate</span></code> đổi dấu, nhưng cả hai giá trị đều xấp xỉ <span class="math notranslate nohighlight">\(0\)</span>.</p>
+<p>Như vậy, ta có thể kết luận quan hệ giữa các cặp có tương quan lớn trong bộ dữ liệu tương đối ổn định.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">all_pairs</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">c1</span><span class="p">,</span> <span class="n">c2</span> <span class="ow">in</span> <span class="n">itertools</span><span class="o">.</span><span class="n">combinations</span><span class="p">(</span><span class="n">num_cols</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+    <span class="n">p_val</span> <span class="o">=</span> <span class="n">pearson_corr</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">]</span>
+    <span class="n">s_val</span> <span class="o">=</span> <span class="n">spearman_corr</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">]</span>
+    <span class="n">all_pairs</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s1">'Pair'</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c1</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">c2</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s1">'Pearson'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">p_val</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s1">'Spearman'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">s_val</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s1">'Diff'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">p_val</span> <span class="o">-</span> <span class="n">s_val</span><span class="p">),</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="p">})</span>
+
+<span class="n">pairs_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">all_pairs</span><span class="p">)</span>
+
+<span class="n">top5_diff_df</span> <span class="o">=</span> <span class="n">pairs_df</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s1">'Diff'</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Top 5 pairs with largest difference between Pearson and Spearman:"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">top5_diff_df</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Top 5 pairs with largest difference between Pearson and Spearman:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Pair</th>
+      <th>Pearson</th>
+      <th>Spearman</th>
+      <th>Diff</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>person_income - loan_amnt</td>
+      <td>0.2668</td>
+      <td>0.4066</td>
+      <td>0.1398</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>person_income - loan_percent_income</td>
+      <td>-0.2545</td>
+      <td>-0.3669</td>
+      <td>0.1124</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>loan_amnt - loan_percent_income</td>
+      <td>0.5726</td>
+      <td>0.6536</td>
+      <td>0.0810</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>person_income - person_emp_length</td>
+      <td>0.1343</td>
+      <td>0.2133</td>
+      <td>0.0791</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>person_emp_length - cb_person_cred_hist_length</td>
+      <td>0.1447</td>
+      <td>0.0698</td>
+      <td>0.0749</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Bảng trên cho thấy Spearman cho các giá trị tương quan có độ lớn cao hơn Pearson, nhiều khả năng do <code class="docutils literal notranslate"><span class="pre">person_income</span></code> có phân phối lệch phải. Nói cách khác, một số ít thu nhập rất lớn làm giảm độ lớn giá trị tương quan của Pearson.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_high_correlation_pairs</span><span class="p">(</span><span class="n">corr_matrix</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.9</span><span class="p">):</span>
+    <span class="n">upper_tri</span> <span class="o">=</span> <span class="n">corr_matrix</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">triu</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">corr_matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">))</span>
+    <span class="n">high_corr</span> <span class="o">=</span> <span class="p">[(</span><span class="n">upper_tri</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">x</span><span class="p">],</span> <span class="n">upper_tri</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="n">y</span><span class="p">],</span> <span class="n">upper_tri</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">])</span> 
+                 <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">upper_tri</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="n">threshold</span><span class="p">))]</span>
+    <span class="k">return</span> <span class="n">high_corr</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">threshold</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="n">high_corr_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+
+<span class="k">while</span> <span class="n">threshold</span> <span class="o">&gt;=</span> <span class="mf">0.5</span><span class="p">:</span>
+    <span class="n">mask</span> <span class="o">=</span> <span class="p">(</span><span class="n">pairs_df</span><span class="p">[</span><span class="s1">'Pearson'</span><span class="p">]</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="n">threshold</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">pairs_df</span><span class="p">[</span><span class="s1">'Spearman'</span><span class="p">]</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="n">threshold</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">mask</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="n">high_corr_df</span> <span class="o">=</span> <span class="n">pairs_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">mask</span><span class="p">,</span> <span class="p">[</span><span class="s1">'Pair'</span><span class="p">,</span> <span class="s1">'Pearson'</span><span class="p">,</span> <span class="s1">'Spearman'</span><span class="p">]]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">break</span>
+    <span class="n">threshold</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">threshold</span> <span class="o">-</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Most highly correlated pairs:"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">high_corr_df</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Most highly correlated pairs:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Pair</th>
+      <th>Pearson</th>
+      <th>Spearman</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>person_age - cb_person_cred_hist_length</td>
+      <td>0.8591</td>
+      <td>0.8055</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p><strong>Cặp tương quan mạnh (<span class="math notranslate nohighlight">\(|r| \geq 0.8\)</span>):</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">person_age</span></code> – <code class="docutils literal notranslate"><span class="pre">cb_person_cred_hist_length</span></code>: độ tuổi càng cao thì lịch sử tín dụng càng dài. Điều này khá hiển nhiên vì lịch sử tín dụng không thể dài hơn số năm trưởng thành của người vay.</p></li>
+</ul>
+<p>Đây cũng là cặp duy nhất vượt ngưỡng <span class="math notranslate nohighlight">\(0.8\)</span>, tức hai thuộc tính này mang thông tin trùng lặp đáng kể.</p>
+<p><strong>Cặp tương quan trung bình (<span class="math notranslate nohighlight">\(0.5 \leq |r| &lt; 0.8\)</span>):</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">loan_amnt</span></code> – <code class="docutils literal notranslate"><span class="pre">loan_percent_income</span></code> (Pearson <span class="math notranslate nohighlight">\(0.57\)</span>, Spearman <span class="math notranslate nohighlight">\(0.65\)</span>): quan hệ mang tính hệ thống vì <code class="docutils literal notranslate"><span class="pre">loan_percent_income</span></code> là tỷ lệ giữa số tiền vay và thu nhập, nên khoản vay lớn thì tỷ lệ này thường cao.</p></li>
+</ul>
+<p><strong>Cặp tương quan yếu đáng chú ý (<span class="math notranslate nohighlight">\(0.3 \leq |r| &lt; 0.5\)</span>, theo Spearman)</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">person_income</span></code> – <code class="docutils literal notranslate"><span class="pre">loan_amnt</span></code> (<span class="math notranslate nohighlight">\(0.41\)</span>): thu nhập cao thì vay nhiều hơn.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">person_income</span></code> – <code class="docutils literal notranslate"><span class="pre">loan_percent_income</span></code> (<span class="math notranslate nohighlight">\(-0.37\)</span>): quan hệ âm do thu nhập là mẫu số của tỷ lệ này.</p></li>
+</ul>
+<p><strong>Các thuộc tính gần như độc lập với phần còn lại</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">loan_int_rate</span></code> có <span class="math notranslate nohighlight">\(|r| \leq 0.15\)</span> với mọi thuộc tính số khác (ví dụ Pearson với <code class="docutils literal notranslate"><span class="pre">person_income</span></code> chỉ <span class="math notranslate nohighlight">\(0.00079\)</span>). Điều này thể hiện lãi suất không được giải thích bởi các thuộc tính số còn lại, không loại trừ khả năng lãi suất phụ thuộc chủ yếu vào thuộc tính phân loại <code class="docutils literal notranslate"><span class="pre">loan_grade</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">person_age</span></code>, <code class="docutils literal notranslate"><span class="pre">person_emp_length</span></code>, <code class="docutils literal notranslate"><span class="pre">cb_person_cred_hist_length</span></code> chỉ tương quan yếu (<span class="math notranslate nohighlight">\(0.07\)</span> đến <span class="math notranslate nohighlight">\(0.21\)</span>) với thu nhập và khoản vay.</p></li>
+</ul>
+<p><strong>Kết luận:</strong></p>
+<ul class="simple">
+<li><p>Bộ dữ liệu <strong>ít đa cộng tuyến</strong>: chỉ có cặp <code class="docutils literal notranslate"><span class="pre">person_age</span></code> – <code class="docutils literal notranslate"><span class="pre">cb_person_cred_hist_length</span></code> có tương quan khá mạnh như đã đề cập ở trên, các thuộc tính còn lại tương đối độc lập với nhau.</p></li>
+<li><p><strong>Đề xuất hướng xử lý:</strong> cặp <code class="docutils literal notranslate"><span class="pre">person_age</span></code> – <code class="docutils literal notranslate"><span class="pre">cb_person_cred_hist_length</span></code> có tương quan cao nên xem xét giữ một trong hai thuộc tính ở bước tiền xử lý, ưu tiên thuộc tính có liên hệ mạnh hơn với <code class="docutils literal notranslate"><span class="pre">loan_status</span></code>. Các thuộc tính còn lại có thể giữ nguyên.</p></li>
+</ul>
+</section>
+<section id="phan-tich-gia-tri-thieu">
+<h2>1.6. Phân tích giá trị thiếu<a class="headerlink" href="#phan-tich-gia-tri-thieu" title="Link to this heading">#</a></h2>
+<p>Mục tiêu của phần này nhằm phát hiện và phân loại cơ chế thiếu dữ liệu của bộ dữ liệu
+Để phân tích giá trị thiếu, đồ án thực hiện các phương pháp sau:</p>
+<ul class="simple">
+<li><p>Trực quan hóa dữ liệu thiếu: ma trận thiếu dữ liệu, heatmap tương quan giữa các thuộc tính thiếu dữ liệu.</p></li>
+<li><p>Kiểm định giả thuyết dữ liệu thiếu hoàn toàn do ngẫu nhiên (MCAR): Little’s MCAR test.</p></li>
+</ul>
+<section id="truc-quan-hoa-du-lieu-thieu">
+<h3>1.6.1. Trực quan hóa dữ liệu thiếu<a class="headerlink" href="#truc-quan-hoa-du-lieu-thieu" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+
+<span class="n">msno</span><span class="o">.</span><span class="n">matrix</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">sparkline</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Missing Data Matrix"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+
+<span class="n">msno</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'rocket'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Missing Data Correlation Heatmap"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/33b12220b5c1e2b8396862563a1c22bbb6a60e7ffda2cb52086d214d29981006.png" src="_images/33b12220b5c1e2b8396862563a1c22bbb6a60e7ffda2cb52086d214d29981006.png" />
+</div>
+</div>
+<p>Ma trận dữ liệu thiếu (bên trái) cho thấy chỉ có <span class="math notranslate nohighlight">\(2\)</span> cột <code class="docutils literal notranslate"><span class="pre">person_emp_length</span></code> và <code class="docutils literal notranslate"><span class="pre">loan_int_rate</span></code> có các vệt trắng, các cột còn lại đều có màu xám liền mạch.</p>
+<p>Như vậy, chỉ có <strong>2/12 thuộc tính</strong> bị thiếu dữ liệu gồm <code class="docutils literal notranslate"><span class="pre">person_emp_length</span></code> (<span class="math notranslate nohighlight">\(2.75\%\)</span> - Chương 1, mục 1.3) và cao nhất là <code class="docutils literal notranslate"><span class="pre">loan_int_rate</span></code> (<span class="math notranslate nohighlight">\(9.56\%\)</span> - Chương 1, mục 1.3). Các thuộc tính còn lại hoàn toàn đầy đủ, bao gồm cả mục tiêu <code class="docutils literal notranslate"><span class="pre">loan_status</span></code>. Ngoài ra hai thuộc tính thiếu dữ liệu trên có các vệt trắng có độ dày tương đối mỏng, rời rạc nhau. Điều này thể hiện dữ liệu bị thiếu không mang tính hệ thống (VD: do hư hỏng file, yếu tố bên ngoài,…).</p>
+<p>Do chỉ có hai thuộc tính thiếu dữ liệu, ma trận tương quan giá trị thiếu (bên phải) hiển nhiên chỉ có một ô thuộc về cặp <code class="docutils literal notranslate"><span class="pre">person_emp_length</span></code> – <code class="docutils literal notranslate"><span class="pre">loan_int_rate</span></code>. Hệ số tương quan của cặp này xấp xỉ <span class="math notranslate nohighlight">\(0\)</span>, cho thấy việc thiếu <code class="docutils literal notranslate"><span class="pre">loan_int_rate</span></code> không kéo theo việc thiếu <code class="docutils literal notranslate"><span class="pre">person_emp_length</span></code> và ngược lại. Như vậy, hai thuộc tính bị thiếu dữ liệu trên tương đối độc lập với nhau.</p>
+</section>
+<section id="kiem-dinh-little-s-mcar">
+<h3>1.6.2. Kiểm định Little’s MCAR<a class="headerlink" href="#kiem-dinh-little-s-mcar" title="Link to this heading">#</a></h3>
+<p>Little’s MCAR được dùng để Kiểm định giả thuyết dữ liệu bị thiếu do ngẫu nhiên bằng cách phân nhóm dữ liệu dựa trên các mẫu giá trị thiếu và so sánh trung bình của từng nhóm với trung bình tổng thể. Do các thư viện được phép sử dụng không có hàm built-in để thực hiện kiểm định này, đồ án sẽ xây dựng hàm kiểm định dựa vào nền tảng toán học sau của Little’s MCAR.</p>
+<p>Công thức tính khoảng cách Mahalanobis (thống kê <span class="math notranslate nohighlight">\(d^2\)</span>) cho kiểm định:
+$<span class="math notranslate nohighlight">\(d^2 = \sum_{j=1}^{J} n_j (\bar{y}_j - \hat{\mu}_j)^T \hat{\Sigma}_j^{-1} (\bar{y}_j - \hat{\mu}_j)\)</span>$</p>
+<p>Trong đó:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(J\)</span>: Số lượng các mẫu hình thiếu dữ liệu (patterns).</p></li>
+<li><p><span class="math notranslate nohighlight">\(n_j\)</span>: Số lượng quan sát trong mẫu <span class="math notranslate nohighlight">\(j\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\bar{y}_j\)</span>: Vector trung bình các biến quan sát được trong mẫu <span class="math notranslate nohighlight">\(j\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\hat{\mu}_j\)</span>: Vector trung bình tổng thể của các biến tương ứng.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\hat{\Sigma}_j^{-1}\)</span>: Ma trận nghịch đảo hiệp phương sai tổng thể của các biến tương ứng.</p></li>
+</ul>
+<p>Thống kê <span class="math notranslate nohighlight">\(d^2\)</span> tuân theo phân phối Chi-square (<span class="math notranslate nohighlight">\(\chi^2\)</span>). Nếu <span class="math notranslate nohighlight">\(p\)</span>-value &gt; 0.05, không có cơ sở để bác bỏ <span class="math notranslate nohighlight">\(H_0\)</span> và kết luận dữ liệu là MCAR với mức ý nghĩa <span class="math notranslate nohighlight">\(\alpha = 0.05\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">littles_mcar_test</span><span class="p">(</span><span class="n">df_num</span><span class="p">):</span>
+    <span class="n">vars_</span> <span class="o">=</span> <span class="n">df_num</span><span class="o">.</span><span class="n">columns</span>
+    
+    <span class="c1"># Calculate mean and covariance matrix</span>
+    <span class="n">grand_mean</span> <span class="o">=</span> <span class="n">df_num</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">grand_cov</span> <span class="o">=</span> <span class="n">df_num</span><span class="o">.</span><span class="n">cov</span><span class="p">()</span>
+    
+    <span class="c1"># Detect rows having missing data</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">df_num</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+    <span class="n">r</span><span class="p">[</span><span class="s1">'pattern'</span><span class="p">]</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">patterns</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'pattern'</span><span class="p">)</span>
+    
+    <span class="n">d2</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">df_chi2</span> <span class="o">=</span> <span class="mi">0</span>
+    
+    <span class="k">for</span> <span class="n">pattern</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">patterns</span><span class="p">:</span> <span class="c1"># Go through each row</span>
+        <span class="n">n_j</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+        <span class="c1"># Extract non-missing attributes from the row</span>
+        <span class="n">obs_vars</span> <span class="o">=</span> <span class="p">[</span><span class="n">vars_</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">pattern</span><span class="p">)</span> <span class="k">if</span> <span class="n">val</span> <span class="o">==</span> <span class="s1">'0'</span><span class="p">]</span>
+        
+        <span class="c1"># Skip if the row is non-empty or completely empty</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">obs_vars</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">continue</span>
+            
+        <span class="c1"># Calculate the row's mean difference and covariance matrix</span>
+        <span class="n">mean_j</span> <span class="o">=</span> <span class="n">df_num</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">group</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">obs_vars</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+        <span class="n">mean_diff</span> <span class="o">=</span> <span class="n">mean_j</span> <span class="o">-</span> <span class="n">grand_mean</span><span class="p">[</span><span class="n">obs_vars</span><span class="p">]</span>
+        <span class="n">cov_j</span> <span class="o">=</span> <span class="n">grand_cov</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">obs_vars</span><span class="p">,</span> <span class="n">obs_vars</span><span class="p">]</span>
+        
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">inv_cov</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">cov_j</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">LinAlgError</span><span class="p">:</span>
+            <span class="c1"># Skip if the covariance matrix is not invertible</span>
+            <span class="k">continue</span>
+            
+        <span class="c1"># Sum the Mahalanobis distance</span>
+        <span class="n">d2</span> <span class="o">+=</span> <span class="n">n_j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">mean_diff</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">inv_cov</span><span class="p">),</span> <span class="n">mean_diff</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+        <span class="n">df_chi2</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">obs_vars</span><span class="p">)</span>
+        
+    <span class="c1"># Calculate p-value and degree of freedom</span>
+    <span class="n">df_total</span> <span class="o">=</span> <span class="n">df_chi2</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">vars_</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">df_total</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">p_value</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">chi2</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">d2</span><span class="p">,</span> <span class="n">df_total</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">p_value</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        
+    <span class="k">return</span> <span class="n">d2</span><span class="p">,</span> <span class="n">df_total</span><span class="p">,</span> <span class="n">p_value</span>
+
+<span class="n">mcar_statistic</span><span class="p">,</span> <span class="n">mcar_dof</span><span class="p">,</span> <span class="n">mcar_p_value</span> <span class="o">=</span> <span class="n">littles_mcar_test</span><span class="p">(</span><span class="n">df_num</span><span class="p">)</span>
+
+<span class="n">mcar_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([{</span>
+    <span class="s1">'Test'</span><span class="p">:</span> <span class="s2">"Little's MCAR Test"</span><span class="p">,</span>
+    <span class="s1">'Chi-square (d^2)'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">mcar_statistic</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+    <span class="s1">'Degrees of Freedom'</span><span class="p">:</span> <span class="n">mcar_dof</span><span class="p">,</span>
+    <span class="s1">'p_value'</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">mcar_p_value</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">mcar_p_value</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span>
+    <span class="s1">'MCAR (p &gt; 0.05)'</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">mcar_p_value</span> <span class="o">&gt;</span> <span class="mf">0.05</span><span class="p">)</span> <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">mcar_p_value</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+<span class="p">}])</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">mcar_df</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Test</th>
+      <th>Chi-square (d^2)</th>
+      <th>Degrees of Freedom</th>
+      <th>p_value</th>
+      <th>MCAR (p &gt; 0.05)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Little's MCAR Test</td>
+      <td>469.5182</td>
+      <td>17</td>
+      <td>0.0000e+00</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Kiểm định Little’s MCAR có giả thuyết <span class="math notranslate nohighlight">\(H_0\)</span> cho rằng dữ liệu bị thiếu hoàn toàn do ngẫu nhiên (MCAR). Bảng kết quả trên cho thấy p-value xấp sĩ <span class="math notranslate nohighlight">\(0\)</span>, hiển nhiên nhỏ hơn <span class="math notranslate nohighlight">\(\alpha = 0.05\)</span>, do đó ta có kết luận dữ liệu thiếu <strong>không phải hoàn toàn do ngẫu nhiên</strong> (không phải MCAR) với mức ý nghĩa nêu trên. Kết luận này nhất quán với hình ảnh của ma trận dữ liệu thiếu, các giá trị thiếu của <code class="docutils literal notranslate"><span class="pre">person_emp_length</span></code> không phân bố đều theo thứ tự dòng. Song, các giá trị thiếu của <code class="docutils literal notranslate"><span class="pre">loan_int_grade</span></code> rất nhiều và phân bố tương đối điều nên sẽ được kiểm tra riêng ở dưới.</p>
+<p>Một lưu ý rằng kiểm định Little’s MCAR khá nhạy với cỡ mẫu lớn - bộ dữ liệu này có <span class="math notranslate nohighlight">\(32{,}581\)</span> mẫu (Chương 1, mục 1.3), nó chỉ phân biệt được MCAR/không phải MCAR và không phân biệt được <strong>MAR/MNAR</strong>.</p>
+<p>Cụ thể, MAR là cơ chế dữ liệu thiếu có liên quan tới các biến còn lại còn MNAR thì dữ liệu thiếu phụ thuộc vào chính nó.</p>
+<p>Mặc dù không có kiểm định đáng tin cậy nào để phân biệt MAR và MNAR, đồ án vẫn thử kiểm tra bằng tương quan Spearman giữa các giá trị thiếu của hai cột <code class="docutils literal notranslate"><span class="pre">person_emp_length</span></code> và <code class="docutils literal notranslate"><span class="pre">loan_int_rate</span></code> với các thuộc tính còn lại, bao gồm cả thuộc tính phân loại. Nếu tương quan cao với nhiều thuộc tính thì khả năng cao là MAR, song ngược lại cũng không thể kết luận là MNAR.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">num_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">)</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'person_emp_length'</span><span class="p">,</span> <span class="s1">'loan_int_rate'</span><span class="p">]]</span>
+<span class="n">cat_cols</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">exclude</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">)</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+
+<span class="k">for</span> <span class="n">target_col</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'person_emp_length'</span><span class="p">,</span> <span class="s1">'loan_int_rate'</span><span class="p">]:</span>
+    <span class="n">is_miss</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">target_col</span><span class="p">]</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    
+    <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">num_cols</span><span class="p">:</span>
+        <span class="n">valid_mask</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">notnull</span><span class="p">()</span>
+        <span class="n">rho</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">spearmanr</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">valid_mask</span><span class="p">,</span> <span class="n">col</span><span class="p">],</span> <span class="n">is_miss</span><span class="p">[</span><span class="n">valid_mask</span><span class="p">])</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+            <span class="s1">'Observed_Feature'</span><span class="p">:</span> <span class="n">col</span><span class="p">,</span>
+            <span class="s1">'Type'</span><span class="p">:</span> <span class="s1">'Numerical'</span><span class="p">,</span>
+            <span class="s1">'Test'</span><span class="p">:</span> <span class="s1">'Spearman'</span><span class="p">,</span>
+            <span class="s1">'Stat (rho / chi2)'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">rho</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span>
+            <span class="s1">'p_value'</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="s1">'Significant (p&lt;=0.05)'</span><span class="p">:</span> <span class="n">p</span> <span class="o">&lt;=</span> <span class="mf">0.05</span>
+        <span class="p">})</span>
+        
+    <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">cat_cols</span><span class="p">:</span>
+        <span class="n">ct</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">],</span> <span class="n">is_miss</span><span class="p">)</span>
+        <span class="n">chi2_stat</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">chi2_contingency</span><span class="p">(</span><span class="n">ct</span><span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+            <span class="s1">'Observed_Feature'</span><span class="p">:</span> <span class="n">col</span><span class="p">,</span>
+            <span class="s1">'Type'</span><span class="p">:</span> <span class="s1">'Categorical'</span><span class="p">,</span>
+            <span class="s1">'Test'</span><span class="p">:</span> <span class="s1">'Chi-square'</span><span class="p">,</span>
+            <span class="s1">'Stat (rho / chi2)'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">chi2_stat</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span>
+            <span class="s1">'p_value'</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="s1">'Significant (p&lt;=0.05)'</span><span class="p">:</span> <span class="n">p</span> <span class="o">&lt;=</span> <span class="mf">0.05</span>
+        <span class="p">})</span>
+        
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">target_col</span><span class="si">}</span><span class="s2">' vs other attributes"</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'person_emp_length' vs other attributes
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Observed_Feature</th>
+      <th>Type</th>
+      <th>Test</th>
+      <th>Stat (rho / chi2)</th>
+      <th>p_value</th>
+      <th>Significant (p&lt;=0.05)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>person_age</td>
+      <td>Numerical</td>
+      <td>Spearman</td>
+      <td>-0.0142</td>
+      <td>1.0128e-02</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>person_income</td>
+      <td>Numerical</td>
+      <td>Spearman</td>
+      <td>-0.1167</td>
+      <td>3.4815e-99</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>loan_amnt</td>
+      <td>Numerical</td>
+      <td>Spearman</td>
+      <td>-0.0761</td>
+      <td>5.2738e-43</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>loan_status</td>
+      <td>Numerical</td>
+      <td>Spearman</td>
+      <td>0.0394</td>
+      <td>1.0671e-12</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>loan_percent_income</td>
+      <td>Numerical</td>
+      <td>Spearman</td>
+      <td>0.0269</td>
+      <td>1.2510e-06</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>cb_person_cred_hist_length</td>
+      <td>Numerical</td>
+      <td>Spearman</td>
+      <td>-0.0072</td>
+      <td>1.9415e-01</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>person_home_ownership</td>
+      <td>Categorical</td>
+      <td>Chi-square</td>
+      <td>172.9076</td>
+      <td>2.9986e-37</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>loan_intent</td>
+      <td>Categorical</td>
+      <td>Chi-square</td>
+      <td>2.0669</td>
+      <td>8.3982e-01</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>loan_grade</td>
+      <td>Categorical</td>
+      <td>Chi-square</td>
+      <td>72.6080</td>
+      <td>1.1917e-13</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>cb_person_default_on_file</td>
+      <td>Categorical</td>
+      <td>Chi-square</td>
+      <td>13.5025</td>
+      <td>2.3825e-04</td>
+      <td>True</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'loan_int_rate' vs other attributes
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Observed_Feature</th>
+      <th>Type</th>
+      <th>Test</th>
+      <th>Stat (rho / chi2)</th>
+      <th>p_value</th>
+      <th>Significant (p&lt;=0.05)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>person_age</td>
+      <td>Numerical</td>
+      <td>Spearman</td>
+      <td>0.0029</td>
+      <td>5.9671e-01</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>person_income</td>
+      <td>Numerical</td>
+      <td>Spearman</td>
+      <td>0.0020</td>
+      <td>7.1733e-01</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>loan_amnt</td>
+      <td>Numerical</td>
+      <td>Spearman</td>
+      <td>0.0018</td>
+      <td>7.4207e-01</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>loan_status</td>
+      <td>Numerical</td>
+      <td>Spearman</td>
+      <td>-0.0090</td>
+      <td>1.0250e-01</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>loan_percent_income</td>
+      <td>Numerical</td>
+      <td>Spearman</td>
+      <td>0.0043</td>
+      <td>4.3668e-01</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>cb_person_cred_hist_length</td>
+      <td>Numerical</td>
+      <td>Spearman</td>
+      <td>0.0060</td>
+      <td>2.8008e-01</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>person_home_ownership</td>
+      <td>Categorical</td>
+      <td>Chi-square</td>
+      <td>3.8713</td>
+      <td>2.7570e-01</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>loan_intent</td>
+      <td>Categorical</td>
+      <td>Chi-square</td>
+      <td>8.2919</td>
+      <td>1.4087e-01</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>loan_grade</td>
+      <td>Categorical</td>
+      <td>Chi-square</td>
+      <td>10.4743</td>
+      <td>1.0605e-01</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>cb_person_default_on_file</td>
+      <td>Categorical</td>
+      <td>Chi-square</td>
+      <td>0.7014</td>
+      <td>4.0230e-01</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Với <span class="math notranslate nohighlight">\(\alpha=0.05\)</span>, có thể thấy các giá trị thiếu của <code class="docutils literal notranslate"><span class="pre">person_emp_length</span></code> và <code class="docutils literal notranslate"><span class="pre">loan_int_rate</span></code> có tương quan rất khác với các thuộc tính còn lại. Nếu như <code class="docutils literal notranslate"><span class="pre">person_emp_length</span></code> tương quan mạnh với <span class="math notranslate nohighlight">\(8/10\)</span> thuộc tính, trong khi <code class="docutils literal notranslate"><span class="pre">loan_int_rate</span></code> thì không tương quan mạnh với thuộc tính nào cả. Điều này cho thấy khả năng cao <code class="docutils literal notranslate"><span class="pre">person_emp_length</span></code> có cơ chế MAR. Riêng <code class="docutils literal notranslate"><span class="pre">loan_int_rate</span></code>, không thể kết luận như ở trên đã đề cập.</p>
+<p><strong>Kết luận và hướng xử lý:</strong></p>
+<ul class="simple">
+<li><p>Kết quả Little’s MCAR test cho thấy Credit Risk có cơ chế dữ liệu thiếu không là MCAR. Song, khi xét độ tương quan giữa hai thuộc tính bị thiếu dữ liệu với các thuộc tính còn lại, <code class="docutils literal notranslate"><span class="pre">person_emp_length</span></code> thể hiện cơ chế MAR.</p></li>
+<li><p>Để có phương pháp điền khuyết tốt nhất cho hai thuộc tính trên, đặc biệt là <code class="docutils literal notranslate"><span class="pre">loan_grade</span></code> với gần <span class="math notranslate nohighlight">\(10\%\)</span> dòng bị mất dữ liệu, cần so sánh giữa nhiều chiến lược khác nhau. Phần này sẽ được thực hiện ở Chương 2, mục 2.3.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Đồ án Khai thác dữ liệu và ứng dụng: Tiền xử lý dữ liệu - Huỳnh Gia Khang - 24127179</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="chap02_tabular_preprocessing.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chương 2: Dữ liệu bảng - Tiền xử lý dữ liệu</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#khai-bao-cac-thu-vien-can-thiet">1.1. Khai báo các thư viện cần thiết</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tai-tap-du-lieu-credit-risk-dataset-tu-kaggle">1.2. Tải tập dữ liệu Credit Risk Dataset từ Kaggle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kiem-tra-bo-du-lieu-so-voi-cac-yeu-cau-cua-do-an">1.3. Kiểm tra bộ dữ liệu so với các yêu cầu của đồ án</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kiem-tra-phan-phoi-cac-thuoc-tinh-so">1.4. Kiểm tra phân phối các thuộc tính số</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-tuong-quan-da-bien">1.5. Phân tích tương quan đa biến</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-gia-tri-thieu">1.6. Phân tích giá trị thiếu</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#truc-quan-hoa-du-lieu-thieu">1.6.1. Trực quan hóa dữ liệu thiếu</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kiem-dinh-little-s-mcar">1.6.2. Kiểm định Little’s MCAR</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Huynh Gia Khang - 24127179
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
