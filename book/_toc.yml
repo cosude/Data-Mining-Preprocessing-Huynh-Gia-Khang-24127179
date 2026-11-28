@@ -1,0 +1,8 @@
+format: jb-book
+root: index
+chapters:
+  - file: chap01_tabular_EDA
+  - file: chap02_tabular_preprocessing
+  - file: chap03_image_EDA
+  - file: chap04_image_preprocessing
+  - file: conclusion

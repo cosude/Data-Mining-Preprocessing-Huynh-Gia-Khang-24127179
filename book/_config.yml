@@ -1,0 +1,13 @@
+title: "Data Exploration & Preprocessing Report"
+author: "Huynh Gia Khang - 24127179"
+
+execute:
+  execute_notebooks: "off"
+
+html:
+  use_repository_button: true
+
+repository:
+  url: https://github.com/cosude/Data-Mining-Preprocessing-Huynh-Gia-Khang-24127179
+  path_to_book: book
+  branch: main
