@@ -28,7 +28,7 @@ Các phương pháp mã hóa biến phân loại được đánh giá bằng VIF
 
 Kết quả so sánh các phương pháp giảm chiều dữ liệu cho quyết định giữ lại toàn bộ $16/16$ đặc trưng.
 
-Credit Risk có tỷ lệ lớp là $78.36\% / 21.64\%$, tương đối mất cân bằng. Để xử lý, áp dụng resampling **chỉ trên tập huấn luyện** (tập kiểm tra giữ nguyên phân phối gốc). AUC-ROC gần như không đổi ($0.9237$–$0.9272$): **Baseline** đạt F1-Macro cao nhất ($0.8828$, Precision $0.9709$, Recall $0.6934$), trong khi các kỹ thuật resampling dịch chuyển đánh đổi sang ưu tiên Recall (**SMOTE** giữ F1-Macro tốt nhất trong nhóm resampling và tăng Recall $+0.037$; **ADASYN** đạt Recall cao nhất $0.7944$).
+Credit Risk có tỷ lệ lớp là $78.36\% / 21.64\%$, tương đối mất cân bằng. Để xử lý, áp dụng resampling trên tập huấn luyện. Kết quả cho thấy AUC-ROC của các phương pháp gần như không đổi ($0.9237$–$0.9272$) - Baseline đạt F1-Macro cao nhất ($0.8828$, Precision $0.9709$, Recall $0.6934$), trong khi các kỹ thuật resampling dịch chuyển đánh đổi sang ưu tiên Recall (SMOTE giữ F1-Macro tốt nhất trong nhóm resampling và tăng Recall $+0.037$; ADASYN đạt Recall cao nhất $0.7944$).
 
 Tập dữ liệu sau khi được xử lý còn lại $32{,}256$ bản ghi và $16$ đặc trưng + nhãn `loan_status`.
 
