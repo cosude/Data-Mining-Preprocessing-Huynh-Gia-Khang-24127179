@@ -59,7 +59,7 @@ cd Data-Mining-Preprocessing-Huynh-Gia-Khang-24127179
 
 python -m venv venv
 ```
-Nếu sử dụng Window Powershell
+Nếu sử dụng Windows Powershell
 ```bash
 .\venv\Scripts\activate
 ```
@@ -85,9 +85,3 @@ jupyter-book build book/
 ```
 
 Kết quả HTML được xuất tại `book/_build/html/index.html`.
-
-### Bước 4: Xuất bản lên GitHub Pages
-
-```bash
-ghp-import -n -p -f book/_build/html
-```
